@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+
+  <body>
+    <script>
+      //adjacency matrix
+      let data = [
+        [0, 1, 1, 0],
+        [1, 0, 1, 0],
+        [1, 1, 0, 1],
+        [0, 0, 1, 0],
+      ];
+      // console.log(data[0][2])
+
+      //adjacency list
+      let datalist = {
+        a: ['b', 'c'],
+        b: ['a', 'c'],
+        c: ['a', 'b', 'd'],
+        d: ['c'],
+      };
+      // console.log(datalist.b)
+
+      class graph {
+        constructor() {
+          this.data = {};
+        }
+        addVertex(vertex) {
+          if (!this.data[vertex]) {
+            this.data[vertex] = [];
+          }
+        }
+        connectEdge(v1, v2) {
+          if (!this.data[v1]) {
+            this.addVertex(v1);
+          }
+          if (!this.data[v2]) {
+            this.addVertex(v2);
+          }
+          this.data[v1].push(v2);
+          this.data[v2].push(v1);
+        }
+        removeEdge(v1, v2) {
+          if (v1) {
+            this.data[v1] = this.data[v1].filter((e) => {
+              return e != v2;
+            });
+          } else {
+            console.log('1st vlaue doesn`t exists');
+          }
+          if (v2) {
+            this.data[v2] = this.data[v2].filter((e) => {
+              return e != v1;
+            });
+          } else {
+            console.log('2nd value doesn`t exists');
+          }
+        }
+        removeVertex(v) {
+          if (!this.data[v]) {
+            console.log('value doesn`t exists');
+          } else {
+            for (const i of this.data[v]) {
+              this.removeEdge(v, i);
+            }
+          }
+          delete this.data[v];
+        }
+      }
+      let list = new graph();
+      list.addVertex('a');
+      list.addVertex('b');
+      list.addVertex('c');
+      list.addVertex('d');
+
+      list.connectEdge('a', 'b');
+      list.connectEdge('c', 'a');
+      list.connectEdge('b', 'd');
+      list.connectEdge('c', 'b');
+
+      // list.removeEdge('e', 'a')
+      // list.removeEdge('b', 'a')
+
+      list.removeVertex('c');
+      console.log(list.data);
+    </script>
+  </body>
+</html>

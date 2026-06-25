@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let kg = prompt('enter your weight in kg');
+      let h = prompt('enter your height in meter');
+
+      let bmi = 0;
+      function BMIGenerator(w, m) {
+        let msquare = m * m;
+        bmi = w / msquare;
+        console.log(bmi);
+        alert(`your BMI is ${bmi}`);
+      }
+      BMIGenerator(kg, h);
+    </script>
+  </body>
+</html>

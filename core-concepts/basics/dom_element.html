@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+
+  <body>
+    <!-- <div class="parent">
+        <div class="child">january</div>
+        <div class="child">february</div>
+        <div class="child">march</div>
+        <div class="child">april</div>
+    </div> -->
+
+    <ul class="language">
+      <li>javascript</li>
+      <li>pyhton</li>
+      <li>swift</li>
+    </ul>
+
+    <script>
+      // let parent = document.querySelector(".parent")
+      //  console.log(parent.children)//return array
+      //  for(let i=0;i<=parent.children.length;i++){
+      //     console.log(parent.children[i])
+      //  }
+
+      // let monthone = document.querySelector('.child')
+      // console.log(monthone)
+      // console.log(monthone.nextElementSibling)
+      // console.log(monthone.parentElement)
+
+      //     //add element / create element
+      //     let div =  document.createElement('div')
+      //     div.setAttribute("class","createddiv")
+      //     div.setAttribute("id","1stdiv")
+      //     div.innerText = "this div is created in js"
+      //     div.style.backgroundColor = '#212121'
+      //     div.style.color = '#fff'
+      //     document.body.appendChild(div)
+
+      // function addlang (langname){
+      //   let li = document.createElement("li")
+      //   li.appendChild(document.createTextNode(langname))
+      //   document.querySelector('.language').appendChild(li)
+      // }
+      // addlang("java")
+
+      // Edit
+      let langedit = document.querySelector('li:nth-child(2)');
+      langedit.innerHTML = 'java';
+
+      let langname = document.querySelector('li:nth-child(3)');
+      langname.remove();
+    </script>
+  </body>
+</html>

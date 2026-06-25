@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <style>
+      .newclass {
+        background-color: aqua;
+      }
+
+      .para {
+        padding: '23px';
+        color: 'red';
+      }
+    </style>
+  </head>
+
+  <body>
+    <p class="para">i am a paragraph</p>
+
+    <script>
+      let p = document.querySelector('.para');
+
+      p.classList.add('newclass');
+    </script>
+  </body>
+</html>

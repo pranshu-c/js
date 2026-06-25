@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <style>
+      .box {
+        height: 100px;
+        width: 100px;
+        background-color: aqua;
+        margin: 10px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="box">1st div</div>
+    <div class="box">2nd div</div>
+    <div class="box">3rd div</div>
+
+    <script>
+      let divs = document.querySelectorAll('.box');
+
+      let idx = 0;
+      for (const div of divs) {
+        div.innerText += `\nnew unique ${idx}`;
+        idx++;
+      }
+    </script>
+  </body>
+</html>

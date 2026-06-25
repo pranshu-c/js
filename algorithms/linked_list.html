@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+
+  <body>
+    <script>
+      class linked {
+        constructor(val) {
+          this.head = {
+            value: val,
+            next: null,
+          };
+          this.tail = this.head;
+          this.size = 1;
+        }
+        appendNode(val) {
+          let newNode = {
+            value: val,
+            next: null,
+          };
+          this.tail.next = newNode;
+          this.tail = newNode;
+          this.size++;
+        }
+        traverse() {
+          let cn = this.head;
+          while (cn != null) {
+            console.log(cn.value);
+            cn = cn.next;
+          }
+        }
+        deleteAtIndex(i) {
+          let cn = this.head;
+          if (i == 0) {
+            this.head = this.head.next;
+          } else {
+            for (let count = 0; count < i - 1; count++) {
+              cn = cn.next;
+            }
+            cn.next = cn.next.next;
+            this.size--;
+          }
+        }
+        insertNode(i, val) {
+          let count = 0;
+          let cn = this.head;
+          if (i == 0) {
+            this.head = {
+              value: val,
+              next: cn,
+            };
+          }
+          while (count < i - 1) {
+            cn = cn.next;
+            count++;
+          }
+          let newNode = {
+            value: val,
+            next: cn.next,
+          };
+          cn.next = newNode;
+          if (cn.next == null) {
+            this.tail = null;
+          }
+        }
+        serachNode(v) {
+          console.log(
+            'it will show the position of its first occurence if there are more occurences'
+          );
+          let cn = this.head;
+          let p = 0;
+          for (let j = 0; j < this.size; j++) {
+            if (cn.value == v) {
+              console.log(`position of ${v} is ${p}`);
+              break;
+            } else {
+              cn = cn.next;
+              p++;
+            }
+          }
+          if (p >= this.size) {
+            console.log('your value didnt exists in list');
+          }
+        }
+      }
+
+      let list = new linked(100);
+      list.appendNode(200);
+      list.appendNode(300);
+      list.appendNode(400);
+      list.appendNode(500);
+      list.appendNode(300);
+      // console.log(list)
+
+      // list.traverse()
+
+      // list.deleteAtIndex(2)
+
+      // list.insertNode(2, 9999)
+
+      list.serachNode(300);
+      // console.log(list)
+    </script>
+  </body>
+</html>

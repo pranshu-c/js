@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+
+  <body>
+    <script>
+      function cntvow(str) {
+        let count = 0;
+        for (let i = 0; i <= str.length; i++) {
+          if (
+            str[i] === 'a' ||
+            str[i] === 'e' ||
+            str[i] === 'i' ||
+            str[i] === 'o' ||
+            str[i] === 'u'
+          ) {
+            count++;
+          }
+        }
+        console.log(count);
+      }
+      cntvow('how are you');
+
+      //arrow function
+      const arrcntvow = (astr) => {
+        let count = 0;
+        for (let i = 0; i <= astr.length; i++) {
+          if (
+            astr[i] === 'a' ||
+            astr[i] === 'e' ||
+            astr[i] === 'i' ||
+            astr[i] === 'o' ||
+            astr[i] === 'u'
+          ) {
+            count++;
+          }
+        }
+        console.log(count);
+      };
+      arrcntvow('hi how are you');
+    </script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+
+  <body>
+    <div class="insert">
+      <h3 id="h3">press any key and see the magic</h3>
+    </div>
+
+    <script>
+      let insert = document.querySelector('.insert');
+
+      window.addEventListener('keydown', (e) => {
+        console.log(e.key);
+      });
+    </script>
+  </body>
+</html>

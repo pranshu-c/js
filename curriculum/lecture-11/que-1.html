@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+
+  <body>
+    <script>
+      class user {
+        constructor(name, email) {
+          this.name = name;
+          this.email = email;
+        }
+        viewData() {
+          console.log('data = secret information');
+        }
+      }
+
+      class admin extends user {
+        constructor(name, email) {
+          super(name, email);
+        }
+        editData() {
+          data = 'some new value';
+        }
+      }
+
+      let std1 = new user('rahul', 'rahul@gmail.com');
+      let std2 = new user('rohan', 'rohan@gmail.com');
+
+      let teacher1 = new user('dean', 'dean@college.com');
+
+      let admin1 = new admin('admin', 'admin@college.com');
+    </script>
+  </body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <style>
+      .boxes {
+        padding: 20px;
+        width: 25%;
+        height: 10%;
+        margin: 5px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+
+      #box1 {
+        background-color: aqua;
+      }
+
+      #box2 {
+        background-color: blue;
+      }
+
+      #box3 {
+        background-color: darkgrey;
+      }
+
+      #box4 {
+        background-color: hotpink;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h2>click to change background color</h2>
+    <div id="box1" class="boxes"></div>
+    <div id="box2" class="boxes"></div>
+    <div id="box3" class="boxes"></div>
+    <div id="box4" class="boxes"></div>
+
+    <script>
+      let boxes = document.querySelectorAll('.boxes');
+      let body = document.querySelector('body');
+
+      boxes.forEach((btn) => {
+        console.log(btn);
+
+        btn.addEventListener('click', (e) => {
+          console.log(e);
+          console.log(e.target);
+          if (e.target === box1) {
+            body.style.backgroundColor = 'aqua';
+          }
+          if (e.target === box2) {
+            body.style.backgroundColor = 'blue';
+          }
+          if (e.target === box3) {
+            body.style.backgroundColor = 'darkgrey';
+          }
+          if (e.target === box4) {
+            body.style.backgroundColor = 'hotpink';
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

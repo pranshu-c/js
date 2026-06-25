@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lexical scoping and Closure</title>
+  </head>
+  <body>
+    <button id="orange">orange</button>
+    <button id="green">green</button>
+
+    <script>
+      //    function user(username){
+
+      //       function tagname(){
+      //          console.log(`usertag is ${username+'@chats'}`)
+      //       }
+      //     return tagname()
+      //    }
+      //    user('pranshu')
+
+      function colorChanger(color) {
+        return function () {
+          document.body.style.backgroundColor = `${color}`;
+        };
+      }
+
+      document.getElementById('orange').onclick = colorChanger('orange');
+      document.getElementById('green').onclick = colorChanger('green');
+    </script>
+  </body>
+</html>

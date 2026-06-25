@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      button {
+        width: 90px;
+        height: 30px;
+        padding: 10px;
+        margin: 10px;
+      }
+    </style>
+  </head>
+
+  <body style="background-color: #212121">
+    <script>
+      let gender = document.body.appendChild(document.createElement('button'));
+      gender.innerHTML = 'Gender';
+
+      let apiurl = 'https://randomuser.me/api/';
+      let xhr = new XMLHttpRequest();
+
+      xhr.open('get', apiurl);
+      xhr.onreadystatechange = function () {
+        console.log(xhr.readyState); //shows ready state
+        if (xhr.readyState === 4) {
+          let data = JSON.parse(this.responseText); //JSON.parse():-converts the returning api(string) to object(JSON format)
+          gender.addEventListener('click', function () {
+            let msg = document.body.appendChild(document.createElement('h3'));
+            console.log(data.results[0].gender);
+          });
+        }
+      };
+      xhr.send();
+    </script>
+  </body>
+</html>

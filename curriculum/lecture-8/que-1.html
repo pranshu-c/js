@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+
+  <body>
+    <button id="btn1">click to change mode</button>
+
+    <script>
+      let btn = document.querySelector('#btn1');
+      let currmode = 'light';
+
+      btn.addEventListener('click', () => {
+        if (currmode === 'light') {
+          currmode = 'dark';
+          document.querySelector('body').style.backgroundColor = 'black';
+        } else {
+          currmode = 'light';
+          document.querySelector('body').style.backgroundColor = 'white';
+        }
+
+        console.log(currmode);
+      });
+    </script>
+  </body>
+</html>
